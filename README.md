@@ -24,7 +24,7 @@ Work through the sections below in order.
 
 ## 1. Can Google reach your store?
 
-- The store is not in private mode (while private, search engines only see the password page)
+- Password protection is off (while it is on, search engines only see the password page)
 - Your own domain is set as the primary domain
 - Every other domain redirects to the primary domain, including the myshopify.com address
 - Open yourstore.com/robots.txt and read it. It should not block pages you want in search
@@ -39,7 +39,7 @@ Shopify creates your sitemap automatically at yourstore.com/sitemap.xml. It link
 - If you use international domains, submit the sitemap for each domain
 - Remember that the sitemap lists what exists. It does not guarantee Google indexes it. Use the Pages report in Search Console to see what was left out and why
 
-To verify a store with Google, Shopify says private mode must be off. If you are not ready to launch, turn it off, verify, then turn it back on.
+To verify a store with Google, Shopify says password protection must be off. If you are not ready to launch, turn it off, verify, then turn it back on.
 
 ## 3. Redirects
 
@@ -86,11 +86,13 @@ The same product can be reached at /products/name and at /collections/name/produ
 Structured data helps Google show prices, availability and reviews in results.
 
 - Shopify's structured_data Liquid filter outputs JSON-LD for products and articles. Theme Store themes use it
-- The default output covers the basics. Extra fields like brand, SKU, GTIN, reviews and return policy may need theme code or an app
+- Products with variants are output as a ProductGroup, products without variants as a Product
+- The default product output includes name, description, image, brand, price, availability and URL
+- Fields like SKU, GTIN, reviews and return policy are not in Shopify's example output. Check your own page's output, and add them with theme code or an app if you need them
 - Test a product page and an article page in Google's Rich Results Test
 - Look for errors and warnings
 - If you use a reviews app, check that it does not add a second copy of the same markup that conflicts with the theme's
-- If you edit the theme code, keep Liquid if statements outside the script tag, never inside it
+- If you edit the theme code, test again in the Rich Results Test after every change
 
 ## 6. robots.txt
 
@@ -107,7 +109,7 @@ Store:
 Date:
 Theme copy name:
 
-Private mode off: Yes / No
+Password protection off: Yes / No
 Primary domain set: Yes / No
 Other domains redirect: Yes / No
 Sitemap submitted: Yes / No
@@ -139,7 +141,7 @@ Shopify can change its admin over time. Check the Shopify Help Center for curren
 
 ## Want a technical SEO check?
 
-I fix slow Shopify stores on a theme copy, so your live store stays safe.
+I check and fix technical SEO issues on Shopify stores, working on a theme copy so your live store stays safe.
 
 Message me on Upwork with your store link:
 https://www.upwork.com/freelancers/~0146d6116bf5ce755f
